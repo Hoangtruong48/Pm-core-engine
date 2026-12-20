@@ -1,0 +1,328 @@
+{
+  "groups": [
+    {
+      "name": "pm",
+      "type": "com.pm.core.config.properties.PmEngineProperties",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties"
+    },
+    {
+      "name": "pm.engine",
+      "type": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties",
+      "sourceMethod": "engine()"
+    },
+    {
+      "name": "pm.engine.backpressure",
+      "type": "com.pm.core.config.properties.PmEngineProperties$BackpressureProperties",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "sourceMethod": "backpressure()"
+    },
+    {
+      "name": "pm.kafka",
+      "type": "com.pm.core.config.properties.PmEngineProperties$KafkaProperties",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties",
+      "sourceMethod": "kafka()"
+    },
+    {
+      "name": "pm.partition",
+      "type": "com.pm.core.config.properties.PmEngineProperties$PartitionProperties",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties",
+      "sourceMethod": "partition()"
+    },
+    {
+      "name": "pm.sftp",
+      "type": "com.pm.core.config.properties.PmEngineProperties$SftpProperties",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties",
+      "sourceMethod": "sftp()"
+    },
+    {
+      "name": "pm.sftp.pool",
+      "type": "com.pm.core.config.properties.PmEngineProperties$SftpPoolProperties",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpProperties",
+      "sourceMethod": "pool()"
+    }
+  ],
+  "properties": [
+    {
+      "name": "pm.engine.backpressure.max-in-flight-tasks",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$BackpressureProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.backpressure.min-db-queue-free",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$BackpressureProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.backpressure.min-file-queue-free",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$BackpressureProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.backpressure.min-sftp-move-queue-free",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$BackpressureProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.db-queue-capacity",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.file-queue-capacity",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.max-retry-count",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.parse-threads",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.poll-batch-size",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.poll-fixed-delay-ms",
+      "type": "java.lang.Long",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.postgres-batch-size",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.postgres-drain-size",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.postgres-threads",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.retry-delay-seconds",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.sftp-chunk-size",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.sftp-download-threads",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.sftp-move-queue-capacity",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.sftp-move-threads",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.stale-processing-timeout-seconds",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.stale-tracker-max-age-ms",
+      "type": "java.lang.Long",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.status-update-queue-capacity",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.status-updater-batch-size",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.engine.status-updater-flush-interval-ms",
+      "type": "java.lang.Long",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$EngineProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.kafka.consumer-concurrency",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$KafkaProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.kafka.consumer-fetch-max-wait-ms",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$KafkaProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.kafka.consumer-max-poll-records",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$KafkaProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.kafka.kpi-ai-topic",
+      "type": "java.lang.String",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$KafkaProperties"
+    },
+    {
+      "name": "pm.kafka.notify-ready-topic",
+      "type": "java.lang.String",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$KafkaProperties"
+    },
+    {
+      "name": "pm.kafka.send-timeout-ms",
+      "type": "java.lang.Long",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$KafkaProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.partition.maintenance-cron",
+      "type": "java.lang.String",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$PartitionProperties"
+    },
+    {
+      "name": "pm.partition.pre-create-days",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$PartitionProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.partition.retention-days",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$PartitionProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.connect-timeout-ms",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.default-host",
+      "type": "java.lang.String",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpProperties"
+    },
+    {
+      "name": "pm.sftp.default-port",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.done-dir",
+      "type": "java.lang.String",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpProperties"
+    },
+    {
+      "name": "pm.sftp.password",
+      "type": "java.lang.String",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpProperties"
+    },
+    {
+      "name": "pm.sftp.pool.eviction-interval-ms",
+      "type": "java.lang.Long",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpPoolProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.pool.max-idle-per-key",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpPoolProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.pool.max-total",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpPoolProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.pool.max-total-per-key",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpPoolProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.pool.max-wait-ms",
+      "type": "java.lang.Long",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpPoolProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.pool.min-evictable-idle-ms",
+      "type": "java.lang.Long",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpPoolProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.pool.min-idle-per-key",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpPoolProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.read-timeout-ms",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.server-alive-interval-ms",
+      "type": "java.lang.Integer",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "pm.sftp.upload-dir",
+      "type": "java.lang.String",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpProperties"
+    },
+    {
+      "name": "pm.sftp.username",
+      "type": "java.lang.String",
+      "sourceType": "com.pm.core.config.properties.PmEngineProperties$SftpProperties"
+    }
+  ],
+  "hints": []
+}

@@ -1,0 +1,27 @@
+Port 22
+AddressFamily any
+ListenAddress 0.0.0.0
+
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+PermitRootLogin no
+PasswordAuthentication yes
+PermitEmptyPasswords no
+PubkeyAuthentication no
+KbdInteractiveAuthentication no
+
+MaxStartups 100:30:200
+MaxSessions 100
+ClientAliveInterval 30
+ClientAliveCountMax 6
+
+Subsystem sftp internal-sftp
+
+Match User pmuser
+    ChrootDirectory /home/pmuser
+    ForceCommand internal-sftp -u 0000
+    AllowTcpForwarding no
+    X11Forwarding no
+    PermitTunnel no

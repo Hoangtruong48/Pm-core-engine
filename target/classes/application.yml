@@ -1,0 +1,110 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: pm-core-engine
+  lifecycle:
+    timeout-per-shutdown-phase: 100s
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pm_core?reWriteBatchedInserts=true&ApplicationName=pm-core-engine
+    username: postgres
+    password: your_password
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: pm-core-hikari
+      maximum-pool-size: 16
+      minimum-idle: 10
+      connection-timeout: 10000
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      auto-commit: true
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      platform: postgresql
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: pm-core-engine-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 500
+      fetch-max-wait: 2000ms
+      fetch-min-size: 65536
+    producer:
+      acks: all
+      retries: 3
+      batch-size: 65536
+      properties:
+        linger.ms: 10
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
+        compression.type: lz4
+        delivery.timeout.ms: 30000
+        request.timeout.ms: 15000
+
+pm:
+  kafka:
+    notify-ready-topic: pm.notify.ready
+    kpi-ai-topic: pm.kpi.ai
+    send-timeout-ms: 30000
+    consumer-concurrency: 2
+    consumer-max-poll-records: 500
+    consumer-fetch-max-wait-ms: 2000
+  sftp:
+    default-host: localhost
+    default-port: 2222
+    username: pmuser
+    password: pmpass
+    upload-dir: /upload
+    done-dir: /upload/done
+    connect-timeout-ms: 10000
+    read-timeout-ms: 15000
+    server-alive-interval-ms: 15000
+    pool:
+      max-total-per-key: 12
+      max-idle-per-key: 8
+      min-idle-per-key: 0
+      max-total: 200
+      max-wait-ms: 10000
+      eviction-interval-ms: 30000
+      min-evictable-idle-ms: 60000
+  engine:
+    poll-fixed-delay-ms: 1000
+    poll-batch-size: 1000
+    max-retry-count: 5
+    retry-delay-seconds: 30
+    stale-processing-timeout-seconds: 300
+    stale-tracker-max-age-ms: 270000
+    file-queue-capacity: 2000
+    db-queue-capacity: 100000
+    sftp-move-queue-capacity: 5000
+    status-update-queue-capacity: 10000
+    sftp-download-threads: 8
+    sftp-chunk-size: 25
+    parse-threads: 8
+    postgres-threads: 5
+    postgres-batch-size: 1000
+    postgres-drain-size: 2000
+    sftp-move-threads: 4
+    status-updater-batch-size: 500
+    status-updater-flush-interval-ms: 200
+    backpressure:
+      min-file-queue-free: 1000
+      min-db-queue-free: 40000
+      min-sftp-move-queue-free: 1000
+      max-in-flight-tasks: 2000
+  partition:
+    pre-create-days: 3
+    retention-days: 7
+    maintenance-cron: "0 5 0 * * *"
+
+logging:
+  level:
+    root: INFO
+    com.pm.core: INFO
+    org.apache.kafka: WARN
+    org.springframework.kafka: INFO

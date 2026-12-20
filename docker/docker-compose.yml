@@ -1,0 +1,14 @@
+services:
+  sftp:
+    build:
+      context: ./sftp
+      dockerfile: Dockerfile
+    container_name: serverFtpTest
+    ports:
+      - "2222:22"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "22"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
